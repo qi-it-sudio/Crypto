@@ -1,0 +1,31 @@
+# Visual Studio 2022 项目文件
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# 编译输出目录
+Debug/
+Release/
+x64/
+x86/
+bin/
+obj/
+
+# 临时文件
+*.tmp
+*.log
+*.bak
+
+# 可执行文件
+*.exe
+*.dll
+*.pdb
+
+# Visual Studio 缓存文件
+.vs/
+.vscode/
+
+# 其他系统文件
+Thumbs.db
+.DS_Store
