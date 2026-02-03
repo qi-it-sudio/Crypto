@@ -6,6 +6,7 @@
 #include<stdlib.h>
 #include<ctype.h>
 #include<math.h>
+#include<stddef.h>
 
 #include"Caser.h"
 #include"Vir.h"

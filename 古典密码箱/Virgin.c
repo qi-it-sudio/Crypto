@@ -34,8 +34,8 @@ int V_break(void) {
 	int len = (l + a.key_len - 1) / a.key_len;
 	for (int i = 0; i < len; i++) {
 		for (int j = 0; j < a.key_len; j++) {
-			if (a.crack[i][j] == '\0')continue;
-			printf("%c", a.crack[i][j]);
+			if (a.crack[j][i] == '\0')continue;
+			printf("%c", a.crack[j][i]);
 		}
 	}
 	printf("\n");
@@ -93,10 +93,10 @@ char** Crack(char* s, int n) {
 		char c = group[i][0];
 		char** ptr = Unlock(group[i]);
 		for (int j = 0; j < 25; j++) {
-			sta[j][0] = Ch(ptr[j]);
+			sta[j][0] = Kf(ptr[j]);
 			sta[j][1] = j;
 		}
-		qsort(sta, 25, sizeof(sta[0]), cmp);
+		qsort(sta, 25, sizeof(sta[0]), cmp_double);
 		strcpy(group[i], ptr[(int)sta[0][1]]);
 		char o = group[i][0];
 		key[i] = (c - o + 26) % 26 + 'a';
@@ -113,6 +113,14 @@ char** Crack(char* s, int n) {
 	free(key); key = NULL;
 	free(sta); sta = NULL;
 	return group;
+}
+
+int cmp_double(const void* a, const void* b) {
+	const double* A = *(const double**)a;
+	const double* B = *(const double**)b;
+	if (A[0] > B[0]) return 1;
+	if (A[0] < B[0]) return -1;
+	return 0;
 }
 
 void CLeanup(Vi* a) {

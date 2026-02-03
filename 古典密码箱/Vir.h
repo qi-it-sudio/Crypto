@@ -31,6 +31,7 @@ void CleanuP(Ka* a);
 
 int V_break(void);
 char** Crack(char* s, int n);
+int cmp_double(const void* a, const void* b);
 void CLeanup(Vi* a);
 
 #endif
